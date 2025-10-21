@@ -1,0 +1,257 @@
+// file-upload.component.scss
+$primary: #004aad;
+$greenBtn: #00c85c;
+$primary-600: #2563eb;
+$error-bg: #fee2e2;
+$error-col: #991b1b;
+$success-bg: #d1fae5;
+$success-col: #065f46;
+$danger: #dc2626;
+$muted: #6b7280;
+$card-bg: #ffffff;
+$panel-bg: #f9fbff;
+$shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+:host {
+  display: block;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Container principal */
+.upload-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 28px;
+  background: $card-bg;
+  border-radius: 16px;
+  box-shadow: $shadow;
+  text-align: center;
+}
+
+/* Header */
+.app-title {
+  font-size: 2rem;
+  color: $primary;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.section-title {
+  color: $muted;
+  margin: 0 0 22px;
+}
+
+/* Upload box */
+.upload-box {
+  border: 2px dashed $primary;
+  border-radius: 14px;
+  padding: 28px;
+  background: $panel-bg;
+  cursor: pointer;
+  transition: all .25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    background: lighten($panel-bg, 3%);
+    border-color: $primary-600;
+    transform: translateY(-2px);
+  }
+
+  .upload-icon {
+    font-size: 2.6rem;
+  }
+
+  .upload-text {
+    color: #222;
+    margin: 0;
+    .browse {
+      color: $primary;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  }
+}
+
+/* File list table */
+.file-list {
+  margin-top: 26px;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    thead {
+      background: $primary;
+      color: #fff;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e6e9ef;
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      transition: background .15s;
+      &:hover { background: #fbfdff; }
+    }
+  }
+}
+
+/* Status badges */
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+
+  &.success { background: $success-bg; color: $success-col; }
+  &.error   { background: #fee2e2; color: $error-col; }
+  &.pending { background: #fff7ed; color: #92400e; }
+}
+
+/* Actions / buttons */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.upload-btn {
+  background: $primary;
+  color: #fff;
+  &:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba($primary, .12); }
+}
+.agregation-btn{
+  background: $greenBtn;
+  color: #fff;
+  &:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba($primary, .12); }
+}
+
+.clear-btn {
+  background: $danger;
+  color: #fff;
+  &:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(#000, .06); }
+}
+
+/* Delete button with hover + tooltip */
+.delete-btn {
+  background: transparent;
+  color: $danger;
+  font-size: 1.25rem;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  position: relative;
+  line-height: 1;
+  transition: transform .12s ease, color .12s;
+
+  &:hover {
+    transform: scale(1.14);
+    color: darken($danger, 8%);
+  }
+
+  // tooltip using ::after (works with attribute title)
+  &::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 135%;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: rgba(17,17,17,0.95);
+    color: white;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity .18s, transform .18s;
+  }
+
+  &:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Progress bar */
+.progress-bar-container {
+  position: relative;
+  background: #e6edf8;
+  border-radius: 10px;
+  height: 18px;
+  width: 180px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, $primary-600, #60a5fa);
+  height: 100%;
+  width: 0%;
+  transition: width .35s ease;
+}
+
+.progress-text {
+  position: absolute;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: .8rem;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+}
+
+/* Error popup centered (fixed) */
+.error-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: $error-bg;
+  color: $error-col;
+  padding: 20px 28px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+  z-index: 9999;
+  text-align: center;
+  min-width: 320px;
+
+  p { margin: 0 0 12px; font-weight: 700; }
+  .close-error {
+    background: $error-col;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+}
+
+/* small responsive tweaks */
+@media (max-width: 720px) {
+  .upload-container { padding: 18px; }
+  .progress-bar-container { width: 120px; }
+  th, td { padding: 10px 8px; }
+}

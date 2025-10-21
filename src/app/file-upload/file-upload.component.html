@@ -1,0 +1,86 @@
+<div class="upload-container">
+  <h1 class="app-title">💼 Comptability</h1>
+  <h2 class="section-title">📁 Importation des fichiers CSV</h2>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage" class="error-popup">
+    <p>{{ errorMessage }}</p>
+    <button class="close-error" (click)="errorMessage = ''">OK</button>
+  </div>
+
+  <!-- Zone d'upload -->
+  <div class="upload-box" (click)="fileInput.click()">
+    <input
+      type="file"
+      multiple
+      accept=".csv"
+      (change)="onFileSelected($event)"
+      #fileInput
+      hidden
+    />
+    <div class="upload-icon">⬆️</div>
+    <p class="upload-text">
+      <span class="browse">cliquez pour sélectionner</span>
+    </p>
+  </div>
+
+  <!-- Liste des fichiers -->
+  <div *ngIf="selectedFiles.length > 0" class="file-list">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom du fichier</th>
+          <th>Taille</th>
+          <th>Progression</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let file of selectedFiles; let i = index">
+          <td>{{ file.name }}</td>
+          <td>{{ (file.size / 1024).toFixed(2) }} Ko</td>
+
+          <!-- Loader de progression -->
+          <td>
+            <div class="progress-bar-container" *ngIf="uploadProgress[file.name] !== undefined">
+              <div
+                class="progress-bar"
+                [style.width.%]="uploadProgress[file.name]"
+              ></div>
+              <span class="progress-text">{{ uploadProgress[file.name] }}%</span>
+            </div>
+          </td>
+
+          <td>
+            <span
+              class="status"
+              [ngClass]="{
+                success: statuses[file.name] === 'Terminé',
+                error: statuses[file.name] === 'Échec',
+                pending: statuses[file.name] === 'En attente'
+              }"
+              >{{ statuses[file.name] }}</span
+            >
+          </td>
+          <td>
+            <button
+              class="delete-btn"
+              (click)="removeFile(i)"
+              title="Supprimer le fichier"
+            >
+              ❌
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="actions" *ngIf="selectedFiles.length > 0">
+    <button class="upload-btn" (click)="uploadFiles()">🚀 Televerser</button>
+    <button class="agregation-btn" (click)="agregation()"> Commencer l'agregation</button>
+    <button class="clear-btn" (click)="clearAll()">🧹 Supprimer tout</button>
+
+  </div>
+</div>
